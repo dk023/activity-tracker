@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Habit Streak — Build consistency every day with streak tracking and motivating UI.">
+    <title>Habit Streak 🔥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header-section">
+            <div class="header-top">
+                <h1 id="appTitle">Habit Streak 🔥</h1>
+                <p class="subtext">Build consistency every day</p>
+            </div>
+            <div class="streak-card">
+                <div class="streak-badge">
+                    <span class="streak-fire">🔥</span>
+                    <span class="streak-number" id="dailyStreakCount">0</span>
+                </div>
+                <p class="streak-label">Day Streak</p>
+                <div class="dynamic-message msg-warning" id="dynamicMessage">
+                    ⚠️ Complete at least one habit today!
+                </div>
+            </div>
+        </header>
+
+        <!-- Habit Cards Container -->
+        <main class="habit-list" id="habitList">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🚀</div>
+                <p class="empty-title">No habits yet</p>
+                <p class="empty-sub">Tap the + button to start building one!</p>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button class="fab-button" id="fabButton" aria-label="Add new habit">
+            <svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay" id="addModal">
+            <div class="modal-card">
+                <h3>✨ New Habit</h3>
+                <p class="modal-sub">What habit do you want to build?</p>
+                <input type="text" id="habitInput" placeholder="e.g. Read 10 pages, Meditate, Exercise…" autocomplete="off" maxlength="50">
+                <div class="modal-actions">
+                    <button class="btn-cancel" id="cancelBtn">Cancel</button>
+                    <button class="btn-save" id="saveBtn">
+                        <span>Save</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
